@@ -68,7 +68,13 @@ $routes->group('api', ['filter' => 'authfilter'], static function ($routes) {
     // Verifikasi (legacy - keep for compatibility)
     $routes->post('verifikasi/(:num)', 'Api\PesananController::verifikasiPembayaran/$1');
     
-    // Laporan
-    $routes->get('laporan', 'Api\LaporanController::index');
+    // Laporan & Dashboard Stats
+    $routes->get('laporan/dashboard-stats', 'Api\LaporanController::dashboardStats');
+    $routes->get('laporan/chart/pesanan-trend', 'Api\LaporanController::chartPesananTrend');
+    $routes->get('laporan/chart/revenue-trend', 'Api\LaporanController::chartRevenueTrend');
+    $routes->get('laporan/chart/pesanan-by-status', 'Api\LaporanController::chartPesananByStatus');
+    $routes->get('laporan/chart/top-ksm', 'Api\LaporanController::chartTopKSM');
+    $routes->get('laporan/chart/volume-by-armada', 'Api\LaporanController::chartVolumeByArmada');
+    $routes->get('laporan/export', 'Api\LaporanController::export');
 });
 
