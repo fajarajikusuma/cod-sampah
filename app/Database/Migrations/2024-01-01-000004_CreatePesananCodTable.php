@@ -15,7 +15,7 @@ class CreatePesananCodTable extends Migration
                 'unsigned' => true,
                 'auto_increment' => true,
             ],
-            'kode_booking' => [
+            'nomor_tiket' => [
                 'type' => 'VARCHAR',
                 'constraint' => '50',
                 'unique' => true,
@@ -31,48 +31,57 @@ class CreatePesananCodTable extends Migration
                 'unsigned' => true,
                 'null' => true,
             ],
-            'tanggal_layanan' => [
+            'tanggal_jemput' => [
                 'type' => 'DATE',
             ],
             'slot_waktu' => [
                 'type' => 'VARCHAR',
                 'constraint' => '20',
             ],
-            'jenis_sampah' => [
-                'type' => 'JSON',
-            ],
-            'estimasi_volume_m3' => [
+            'estimasi_volume' => [
                 'type' => 'DECIMAL',
                 'constraint' => '5,2',
             ],
-            'catatan_lokasi' => [
-                'type' => 'TEXT',
+            'volume_aktual' => [
+                'type' => 'DECIMAL',
+                'constraint' => '5,2',
                 'null' => true,
             ],
-            'nominal_retribusi' => [
+            'tarif_id' => [
+                'type' => 'INT',
+                'constraint' => 11,
+                'unsigned' => true,
+            ],
+            'nominal_cod' => [
                 'type' => 'INT',
             ],
-            'status_penjemputan' => [
-                'type' => 'ENUM',
-                'constraint' => ['menunggu', 'terjadwal', 'armada_bergerak', 'selesai', 'dibatalkan'],
-                'default' => 'menunggu',
+            'nominal_disetor' => [
+                'type' => 'INT',
+                'null' => true,
             ],
-            'status_bayar' => [
+            'tanggal_setor' => [
+                'type' => 'DATE',
+                'null' => true,
+            ],
+            'status_jemput' => [
+                'type' => 'ENUM',
+                'constraint' => ['terjadwal', 'dalam_perjalanan', 'selesai', 'batal'],
+                'default' => 'terjadwal',
+            ],
+            'status_pembayaran' => [
                 'type' => 'ENUM',
                 'constraint' => ['pending', 'disetor', 'lunas'],
                 'default' => 'pending',
             ],
-            'foto_bukti_timbang' => [
-                'type' => 'VARCHAR',
-                'constraint' => '255',
+            'catatan' => [
+                'type' => 'TEXT',
                 'null' => true,
             ],
-            'foto_kuitansi' => [
-                'type' => 'VARCHAR',
-                'constraint' => '255',
+            'keterangan_bayar' => [
+                'type' => 'TEXT',
                 'null' => true,
             ],
-            'waktu_pesan' => [
+            'created_at' => [
                 'type' => 'TIMESTAMP',
                 'null' => true,
             ],
@@ -83,14 +92,17 @@ class CreatePesananCodTable extends Migration
         ]);
 
         $this->forge->addKey('id', true);
-        $this->forge->addKey('tanggal_layanan');
-        $this->forge->addKey('status_penjemputan');
-        $this->forge->addKey('status_bayar');
+        $this->forge->addKey('tanggal_jemput');
+        $this->forge->addKey('status_jemput');
+        $this->forge->addKey('status_pembayaran');
         $this->forge->addKey('ksm_id');
         $this->forge->addKey('driver_id');
+        $this->forge->addKey('tarif_id');
         
-        $this->forge->addForeignKey('ksm_id', 'ksm_profiles', 'id', 'CASCADE', 'CASCADE');
-        $this->forge->addForeignKey('driver_id', 'drivers', 'id', 'SET NULL', 'CASCADE');
+        // Note: Foreign keys will be added manually if needed
+        // $this->forge->addForeignKey('ksm_id', 'ksm_profiles', 'id', 'CASCADE', 'CASCADE');
+        // $this->forge->addForeignKey('driver_id', 'drivers', 'id', 'SET NULL', 'CASCADE');
+        // $this->forge->addForeignKey('tarif_id', 'tarif', 'id', 'RESTRICT', 'CASCADE');
         
         $this->forge->createTable('pesanan_cod');
     }
